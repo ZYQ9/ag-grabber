@@ -1,0 +1,31 @@
+---
+product: "FortiOS"
+version: "7.6.9"
+guide: "Administration Guide"
+source_pdf: "https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/14c24d37-e9b8-11f1-831c-8acd96f18539/FortiOS-7.6.9-Administration_Guide.pdf"
+source_page: "https://docs.fortinet.com/document/fortigate/7.6.9/administration-guide"
+chapter: "Network"
+title: "SCTP packets with zero checksum on the NP7 platform"
+pages: [965, 966]
+---
+
+# SCTP packets with zero checksum on the NP7 platform
+
+<!-- page 965 -->
+
+The `sctp-csum-err` command provides flexibility to discard or permit IPv4 SCTP packets with zero checksum on the NP7 platform.
+
+<!-- page 966 -->
+
+```
+config system npu
+    config fp-anomaly
+        set sctp-csum-err {allow | drop | trap-to-host}
+    end
+end
+```
+
+| `allow` | The NP7 platform will forward all SCTP packets with zero checksum. |
+|---|---|
+| `drop` | The NP7 platform will drop all SCTP packets with zero checksum. This is the default value. |
+| `trap-to-host` | NP7 anomaly protection for SCTP will be disabled and SCTP packets with zero checksum will be forwarded. This option can also be used with a DoS policy to configure anomaly protection. If `policy-offload-level` is set to `dos-offload`, DoS policy anomaly protection is offloaded to the NP7 platform. |

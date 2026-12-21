@@ -1,0 +1,12 @@
+[project]
+name = "ag-grabber"
+version = "0.1.0"
+description = "Mirror Fortinet administration guides (public PDFs) as chapter-split Markdown."
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.31",
+    "pymupdf>=1.24",
+]
+
+[tool.uv]
+package = false

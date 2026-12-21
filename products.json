@@ -1,0 +1,40 @@
+{
+  "_comment": "Admin guides to mirror. slug = the docs.fortinet.com product path; guide = the document path; minors = minor versions to keep (the latest patch of each is used).",
+  "guides": [
+    {
+      "product": "FortiOS",
+      "slug": "fortigate",
+      "guide": "administration-guide",
+      "guide_title": "Administration Guide",
+      "minors": ["8.0", "7.6"]
+    },
+    {
+      "product": "FortiSwitchOS",
+      "slug": "fortiswitch",
+      "guide": "fortiswitchos-administration-guide",
+      "guide_title": "FortiSwitchOS Administration Guide",
+      "minors": ["8.0", "7.6"]
+    },
+    {
+      "product": "FortiAP",
+      "slug": "fortiap",
+      "guide": "fortiwifi-and-fortiap-configuration-guide",
+      "guide_title": "FortiWiFi and FortiAP Configuration Guide",
+      "minors": ["8.0", "7.6"]
+    },
+    {
+      "product": "FortiManager",
+      "slug": "fortimanager",
+      "guide": "administration-guide",
+      "guide_title": "Administration Guide",
+      "minors": ["8.0", "7.6"]
+    },
+    {
+      "product": "FortiAnalyzer",
+      "slug": "fortianalyzer",
+      "guide": "administration-guide",
+      "guide_title": "Administration Guide",
+      "minors": ["8.0", "7.6"]
+    }
+  ]
+}
