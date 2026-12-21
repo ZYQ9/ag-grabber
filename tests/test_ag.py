@@ -34,6 +34,13 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(ac.join_lines("set hold-", "down-time"), "set hold-down-time")
         self.assertEqual(ac.join_lines("one", "two"), "one two")
 
+    def test_redact_secrets(self):
+        self.assertEqual(ac.redact_secrets('set access-key "LTAIKmERWEuEOChg"'),
+                         'set access-key "<alibaba-access-key-id>"')
+        self.assertEqual(ac.redact_secrets('set access-key "AKIAIJNKE75ANVN5AEQA"'),
+                         'set access-key "<aws-access-key-id>"')
+        self.assertEqual(ac.redact_secrets("set secret-key xxxxx"), "set secret-key xxxxx")
+
     def test_inline_markdown(self):
         spans = [{"text": "Set ", "font": "Inter-Regular", "flags": 0},
                  {"text": "status ", "font": "Consolas", "flags": 0},

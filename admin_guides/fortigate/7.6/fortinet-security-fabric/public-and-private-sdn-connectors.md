@@ -258,7 +258,7 @@ FortiOS automatically updates dynamic addresses for AliCloud using an AliCloud S
 config system sdn-connector
     edit "ali1"
         set type acs
-        set access-key "LTAIKmERWEuEOChg"
+        set access-key "<alibaba-access-key-id>"
         set secret-key xxxxx
         set region "us-west-1"
         set update-interval 30
@@ -1290,7 +1290,7 @@ If there is an authorization issue with the dynamic address resolution of Kubern
 config system sdn-connector
     edit "aws1"
         set type aws
-        set access-key "AKIAIJNKE75ANVN5AEQA"
+        set access-key "<aws-access-key-id>"
         set secret-key xxxxx
         set region "us-west-2"
         set update-interval 30

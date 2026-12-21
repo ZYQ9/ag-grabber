@@ -519,6 +519,20 @@ class Builder:
 
 
 # ---------------------------------------------------------------- output
+# The guides' CLI examples hold sample cloud key IDs in real key formats.
+# They are not live keys, but secret scanners flag them, so mask them.
+SECRET_PATTERNS = [
+    (re.compile(r"\bLTAI[A-Za-z0-9]{12,30}\b"), "<alibaba-access-key-id>"),
+    (re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"), "<aws-access-key-id>"),
+]
+
+
+def redact_secrets(text: str) -> str:
+    for pattern, placeholder in SECRET_PATTERNS:
+        text = pattern.sub(placeholder, text)
+    return text
+
+
 def front_matter(fields: dict) -> str:
     lines = ["---"]
     for key, value in fields.items():
@@ -563,6 +577,7 @@ def write_output(sections: list[Section], out_dir: Path, meta: dict) -> dict[str
     files: dict[str, str] = {}
 
     def write(rel: str, text: str) -> None:
+        text = redact_secrets(text)
         path = staging / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
